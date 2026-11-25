@@ -1,0 +1,8 @@
+1 - query-between-in
+Exercise: Write a query (SELECT) on the APPOINTMENT table that returns all appointments whose status is 'Completed' or 'Scheduled' (use the IN operator) and that occurred or are scheduled within the date range between '2026-06-01' and '2026-06-03' (use BETWEEN).
+2 - count.sql
+Exercise: Write a query using the appropriate aggregate function to count the total number of patients registered in the PATIENT table. Use AS to rename the resulting column to total_de_pacientes.
+3 - order-by
+Exercise: List all records from the DOCTOR table, but display the results sorted by the doctor's name in descending order (DESC).
+4 - groupby-having.sql
+Exercise: Write a query on the APPOINTMENT table that counts how many appointments exist for each status (COUNT and GROUP BY), but only returns statuses with more than one occurrence (use HAVING).

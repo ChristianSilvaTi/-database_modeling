@@ -16,3 +16,8 @@ Additionally, after a completed appointment, the doctor may issue a prescription
 Medication name
 Dosage
 Duration of the treatment
+
+
+
+SELECT:
+Enunciado: Escreva uma consulta (SELECT) na tabela APPOINTMENT que retorne todas as consultas cujo status seja 'Completed' ou 'Scheduled' (use o operador IN) e que tenham ocorrido/estejam agendadas para o intervalo de datas entre '2026-06-01' e '2026-06-03' (use BETWEEN).
