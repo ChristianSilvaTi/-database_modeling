@@ -1,219 +1,251 @@
-# 🏥 Sistema de Agendamento de Clínica
+# Medical Clinic Appointment System — Database Modeling
 
-🇧🇷 [Português](#-português) | 🇺🇸 [English](#-english)
+[![SQL](https://img.shields.io/badge/SQL-Database-blue)](https://en.wikipedia.org/wiki/SQL)
+[![Database](https://img.shields.io/badge/Database-Relational-green)](https://en.wikipedia.org/wiki/Relational_database)
+[![Status](https://img.shields.io/badge/Status-Completed-success)]()
+
+## 🇧🇷 Português
+
+### Sobre o projeto
+
+Este projeto consiste na modelagem e implementação de um banco de dados relacional para um **Sistema de Agendamento de Consultas Médicas**.
+
+O objetivo é organizar as informações de uma clínica médica, permitindo o gerenciamento de especialidades, médicos, pacientes, telefones, consultas e prescrições.
+
+O desenvolvimento contempla as etapas de modelagem conceitual, lógica e física, além da implementação de comandos SQL para criação das estruturas e realização de consultas aos dados.
+
+### 🎯 Objetivos
+
+- Desenvolver a modelagem de um banco de dados relacional.
+- Identificar entidades, atributos e relacionamentos.
+- Aplicar os conceitos de chaves primárias e estrangeiras.
+- Implementar restrições de integridade.
+- Criar tabelas utilizando comandos SQL.
+- Realizar consultas para recuperar e analisar informações armazenadas.
+
+### 🛠️ Tecnologias e conceitos utilizados
+
+- SQL
+- Banco de Dados Relacional
+- Modelagem Conceitual
+- Modelagem Lógica
+- Modelagem Física
+- DDL (Data Definition Language)
+- DQL (Data Query Language)
+- Chaves Primárias (PK)
+- Chaves Estrangeiras (FK)
+- Restrições de Integridade
+
+### 📁 Estrutura do projeto
+
+```text
+-database_modeling/
+│
+├── problem/
+│   └── Descrição do problema
+│
+├── conceptual/
+│   └── Modelo conceitual
+│
+├── logical/
+│   └── Modelo lógico
+│
+└── physics/
+    ├── Scripts de criação do banco de dados
+    └── Consultas SQL
+        ├── count.sql
+        ├── groupby-having.sql
+        ├── orderby.sql
+        └── query-between-in.sql
+```
+
+### 🗄️ Estrutura do banco de dados
+
+O banco de dados é composto por seis tabelas:
+
+| Tabela | Descrição |
+|---|---|
+| `SPECIALITY` | Armazena as especialidades médicas. |
+| `DOCTOR` | Armazena os dados dos médicos. |
+| `PATIENT` | Armazena os dados dos pacientes. |
+| `PATIENT_PHONE` | Armazena os telefones dos pacientes. |
+| `APPOINTMENT` | Armazena os agendamentos de consultas. |
+| `PRESCRIPTION` | Armazena as prescrições médicas relacionadas às consultas. |
+
+### 🔗 Relacionamentos
+
+O modelo relacional possui os seguintes relacionamentos:
+
+- **SPECIALITY → DOCTOR:** uma especialidade pode estar associada a vários médicos.
+- **PATIENT → PATIENT_PHONE:** um paciente pode possuir vários números de telefone.
+- **DOCTOR → APPOINTMENT:** um médico pode realizar várias consultas.
+- **PATIENT → APPOINTMENT:** um paciente pode possuir várias consultas agendadas.
+- **APPOINTMENT → PRESCRIPTION:** uma consulta pode estar associada a uma prescrição médica.
+
+### 🔒 Restrições de integridade
+
+Foram utilizadas diferentes restrições para garantir a consistência dos dados:
+
+- **PRIMARY KEY (PK):** identificação única dos registros.
+- **FOREIGN KEY (FK):** garantia da integridade referencial entre as tabelas.
+- **COMPOSITE PRIMARY KEY:** chave primária composta na tabela `PATIENT_PHONE`.
+- **NOT NULL:** impede o armazenamento de valores nulos em campos obrigatórios.
+- **CHECK:** restringe os valores permitidos para o status das consultas.
+
+Os status permitidos para uma consulta são:
+
+- `Scheduled`
+- `Completed`
+- `Cancelled`
+
+### 💻 Consultas SQL
+
+Além da criação e estruturação do banco de dados, o projeto contém consultas SQL para explorar e recuperar informações armazenadas.
+
+Os arquivos estão organizados de acordo com os recursos utilizados:
+
+| Arquivo | Conceito |
+|---|---|
+| `count.sql` | Utilização da função de agregação `COUNT()` para contabilizar registros. |
+| `groupby-having.sql` | Agrupamento de registros com `GROUP BY` e filtragem de grupos com `HAVING`. |
+| `orderby.sql` | Ordenação dos resultados utilizando `ORDER BY`. |
+| `query-between-in.sql` | Filtragem de registros utilizando os operadores `BETWEEN` e `IN`. |
+
+Essas consultas permitem praticar diferentes recursos da linguagem SQL para realizar pesquisas, filtrar, agrupar, ordenar e contabilizar informações.
+
+### 📚 Aprendizados
+
+Durante o desenvolvimento deste projeto, foram trabalhados conceitos fundamentais de banco de dados, incluindo:
+
+- Análise e levantamento de requisitos.
+- Identificação de entidades e relacionamentos.
+- Construção de modelos conceituais, lógicos e físicos.
+- Estruturação de tabelas relacionais.
+- Implementação de chaves e restrições de integridade.
+- Escrita de comandos SQL para criação e consulta de dados.
 
 ---
 
-# 🇧🇷 Português
+## 🇺🇸 English
 
-## 📌 Sobre o projeto
+### About the project
 
-Este projeto consiste na modelagem e implementação de uma base de dados relacional para um **Sistema de Agendamento de Clínica Médica**.
+This project consists of the modeling and implementation of a relational database for a **Medical Clinic Appointment System**.
 
-O sistema foi desenvolvido para praticar conceitos essenciais de **Engenharia e Modelagem de Dados**, cobrindo o ciclo completo de desenvolvimento:
+The goal is to organize clinic information and support the management of medical specialties, doctors, patients, phone numbers, appointments, and prescriptions.
 
-- Modelo Conceitual (DER / Modelo Entidade-Relacionamento)
-- Modelo Lógico (Mapeamento de Cardinais e Chaves)
-- Modelo Físico (SQL DDL)
-- Chaves Primárias (`PRIMARY KEY`) e Estrangeiras (`FOREIGN KEY`)
-- Relacionamentos 1:N
-- Atributos Multivalorados
-- Restrições de Integridade (`CHECK`, `NOT NULL`)
+The project covers conceptual, logical, and physical database modeling, as well as SQL commands for creating database structures and querying stored data.
+
+### 🎯 Objectives
+
+- Develop a relational database model.
+- Identify entities, attributes, and relationships.
+- Apply primary and foreign key concepts.
+- Implement data integrity constraints.
+- Create database tables using SQL.
+- Perform queries to retrieve and analyze stored information.
+
+### 🛠️ Technologies and concepts
+
+- SQL
+- Relational Database
+- Conceptual Modeling
+- Logical Modeling
+- Physical Modeling
+- DDL (Data Definition Language)
+- DQL (Data Query Language)
+- Primary Keys (PK)
+- Foreign Keys (FK)
+- Integrity Constraints
+
+### 📁 Project structure
+
+```text
+-database_modeling/
+│
+├── problem/
+│   └── Problem description
+│
+├── conceptual/
+│   └── Conceptual model
+│
+├── logical/
+│   └── Logical model
+│
+└── physics/
+    ├── Database creation scripts
+    └── SQL queries
+        ├── count.sql
+        ├── groupby-having.sql
+        ├── orderby.sql
+        └── query-between-in.sql
+```
+
+### 🗄️ Database structure
+
+The database consists of six tables:
+
+| Table | Description |
+|---|---|
+| `SPECIALITY` | Stores medical specialties. |
+| `DOCTOR` | Stores doctor information. |
+| `PATIENT` | Stores patient information. |
+| `PATIENT_PHONE` | Stores patient phone numbers. |
+| `APPOINTMENT` | Stores medical appointments. |
+| `PRESCRIPTION` | Stores prescriptions related to appointments. |
+
+### 🔗 Relationships
+
+The relational model includes the following relationships:
+
+- **SPECIALITY → DOCTOR:** one specialty can be associated with multiple doctors.
+- **PATIENT → PATIENT_PHONE:** one patient can have multiple phone numbers.
+- **DOCTOR → APPOINTMENT:** one doctor can perform multiple appointments.
+- **PATIENT → APPOINTMENT:** one patient can have multiple scheduled appointments.
+- **APPOINTMENT → PRESCRIPTION:** one appointment can be associated with a medical prescription.
+
+### 🔒 Integrity constraints
+
+The following constraints were implemented to ensure data consistency:
+
+- **PRIMARY KEY (PK):** uniquely identifies each record.
+- **FOREIGN KEY (FK):** ensures referential integrity between tables.
+- **COMPOSITE PRIMARY KEY:** implemented in the `PATIENT_PHONE` table.
+- **NOT NULL:** prevents null values in required fields.
+- **CHECK:** restricts the allowed appointment status values.
+
+Allowed appointment statuses:
+
+- `Scheduled`
+- `Completed`
+- `Cancelled`
+
+### 💻 SQL Queries
+
+In addition to database creation and structure implementation, the project includes SQL queries to retrieve and explore stored information.
+
+The query files are organized according to the SQL features being used:
+
+| File | Concept |
+|---|---|
+| `count.sql` | Uses the `COUNT()` aggregate function to count records. |
+| `groupby-having.sql` | Groups records with `GROUP BY` and filters groups using `HAVING`. |
+| `orderby.sql` | Sorts query results using `ORDER BY`. |
+| `query-between-in.sql` | Filters records using the `BETWEEN` and `IN` operators. |
+
+These queries provide practical experience with SQL features for searching, filtering, grouping, sorting, and counting database records.
+
+### 📚 Learning outcomes
+
+Throughout this project, fundamental database concepts were explored, including:
+
+- Requirements analysis.
+- Entity and relationship identification.
+- Conceptual, logical, and physical database modeling.
+- Relational table design.
+- Primary keys, foreign keys, and integrity constraints.
+- SQL commands for database creation and data querying.
 
 ---
 
-## 🎯 Objetivo
-
-O objetivo é gerir com precisão os fluxos operacionais da clínica, permitindo o controlo de:
-
-- **Especialidades Médicas:** Registo das áreas de atuação da clínica.
-- **Médicos:** Associação de cada profissional a uma especialidade e registo de dados pessoais.
-- **Pacientes:** Registo de dados pessoais e gestão de múltiplos números de contacto.
-- **Consultas:** Agendamento com controlo de data, hora, motivo e estado do atendimento.
-- **Prescrições:** Emissão de receitas médicas associadas às consultas realizadas.
-
----
-
-## 🗂️ Estrutura da Base de Dados
-
-A base de dados é composta por **6 tabelas**:
-
-### 1. `SPECIALITY`
-Armazena as especialidades médicas oferecidas pela clínica.
-- `speciality_id` — Chave Primária (`INT`)
-- `name` — Nome da especialidade (`VARCHAR`)
-
-### 2. `DOCTOR`
-Armazena os médicos registados na clínica.
-- `doctor_id` — Chave Primária (`INT`)
-- `name` — Nome do médico (`VARCHAR`)
-- `gender` — Género do médico (`VARCHAR`)
-- `speciality_id` — Chave Estrangeira para `SPECIALITY` (`INT`)
-
-### 3. `PATIENT`
-Armazena os dados dos pacientes.
-- `patient_id` — Chave Primária (`INT`)
-- `name` — Nome do paciente (`VARCHAR`)
-- `gender` — Género do paciente (`VARCHAR`)
-
-### 4. `PATIENT_PHONE`
-Modela o atributo multivalorado de contactos do paciente.
-- `patient_id` — Chave Estrangeira para `PATIENT` (`INT`)
-- `phone` — Número de telefone (`VARCHAR`)
-- **Chave Primária Composta:** `(patient_id, phone)`
-
-### 5. `APPOINTMENT`
-Representa as consultas agendadas entre médicos e pacientes.
-- `appointment_id` — Chave Primária (`INT`)
-- `date` — Data da consulta (`DATE`)
-- `time` — Horário da consulta (`TIME`)
-- `reason` — Motivo da consulta (`VARCHAR`)
-- `status` — Estado da consulta (`VARCHAR` com restrição `CHECK`: `'Scheduled'`, `'Completed'`, `'Cancelled'`)
-- `id_doctor` — Chave Estrangeira para `DOCTOR` (`INT`)
-- `id_patient` — Chave Estrangeira para `PATIENT` (`INT`)
-
-### 6. `PRESCRIPTION`
-Armazena as prescrições médicas geradas a partir de uma consulta.
-- `prescription_id` — Chave Primária (`INT`)
-- `medication` — Nome do medicamento (`VARCHAR`)
-- `dosage` — Dosagem recomendada (`VARCHAR`)
-- `treatment_duration` — Duração do tratamento (`VARCHAR`)
-- `id_appointment` — Chave Estrangeira para `APPOINTMENT` (`INT`)
-
----
-# 🏥 Medical Clinic Scheduling System
-
-## 📌 About the Project
-
-This project involves the modeling and implementation of a relational database for a **Medical Clinic Scheduling System**.
-
-It was developed to practice fundamental concepts of **Data Engineering and Database Design**, covering the full development lifecycle:
-
-- **Conceptual Model:** Entity-Relationship Diagram (ERD)
-- **Logical Model:** Cardinality mapping and key design
-- **Physical Model:** SQL DDL script
-- **Referential Integrity:** Primary Keys (`PRIMARY KEY`) and Foreign Keys (`FOREIGN KEY`)
-- **Advanced Modeling:** 1:N relationships, multivalued attributes, and validation constraints (`CHECK`)
-
----
-
-## 🎯 Objectives
-
-Accurately model operational workflows to manage:
-
-- 🩺 **Specialties:** Registration of medical practice fields.
-- 👨‍⚕️ **Doctors:** Association of each medical professional with a specialty and personal data registration.
-- 👤 **Patients:** Management of patient records and multiple contact phone numbers.
-- 📅 **Appointments:** Scheduling with date, time, reason, and status tracking.
-- 💊 **Prescriptions:** Issuance of medical prescriptions tied directly to completed appointments.
-
----
-
-## 🗂️ Database Schema
-
-The database consists of **6 tables**:
-
-### 1. `SPECIALITY`
-Stores medical specialties offered by the clinic.
-- `speciality_id` — Primary Key (`INT`)
-- `name` — Specialty name (`VARCHAR`)
-
-### 2. `DOCTOR`
-Stores registered doctors.
-- `doctor_id` — Primary Key (`INT`)
-- `name` — Doctor's name (`VARCHAR`)
-- `gender` — Doctor's gender (`VARCHAR`)
-- `speciality_id` — Foreign Key referencing `SPECIALITY` (`INT`)
-
-### 3. `PATIENT`
-Stores patient data.
-- `patient_id` — Primary Key (`INT`)
-- `name` — Patient's name (`VARCHAR`)
-- `gender` — Patient's gender (`VARCHAR`)
-
-### 4. `PATIENT_PHONE`
-Models the multivalued contact attribute for patients.
-- `patient_id` — Foreign Key referencing `PATIENT` (`INT`)
-- `phone` — Phone number (`VARCHAR`)
-- **Composite Primary Key:** `(patient_id, phone)`
-
-### 5. `APPOINTMENT`
-Represents scheduled appointments between doctors and patients.
-- `appointment_id` — Primary Key (`INT`)
-- `date` — Appointment date (`DATE`)
-- `time` — Appointment time (`TIME`)
-- `reason` — Reason for the visit (`VARCHAR`)
-- `status` — Appointment status (`VARCHAR` with `CHECK` constraint: `'Scheduled'`, `'Completed'`, `'Cancelled'`)
-- `id_doctor` — Foreign Key referencing `DOCTOR` (`INT`)
-- `id_patient` — Foreign Key referencing `PATIENT` (`INT`)
-
-### 6. `PRESCRIPTION`
-Stores medical prescriptions generated from an appointment.
-- `prescription_id` — Primary Key (`INT`)
-- `medication` — Medication name (`VARCHAR`)
-- `dosage` — Recommended dosage (`VARCHAR`)
-- `treatment_duration` — Duration of treatment (`VARCHAR`)
-- `id_appointment` — Foreign Key referencing `APPOINTMENT` (`INT`)
-
-
-## 💻 Script SQL (DDL)
-
-```sql
-CREATE TABLE SPECIALITY (
-    speciality_id INT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL
-);
-
-CREATE TABLE DOCTOR (
-    doctor_id INT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    gender VARCHAR(20) NOT NULL,
-    speciality_id INT NOT NULL,
-
-    FOREIGN KEY (speciality_id)
-        REFERENCES SPECIALITY(speciality_id)
-);
-
-CREATE TABLE PATIENT (
-    patient_id INT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    gender VARCHAR(20) NOT NULL
-);
-
-CREATE TABLE PATIENT_PHONE (
-    patient_id INT NOT NULL,
-    phone VARCHAR(20) NOT NULL,
-
-    PRIMARY KEY (patient_id, phone),
-
-    FOREIGN KEY (patient_id)
-        REFERENCES PATIENT(patient_id)
-);
-
-CREATE TABLE APPOINTMENT (
-    appointment_id INT PRIMARY KEY,
-    date DATE NOT NULL,
-    time TIME NOT NULL,
-    reason VARCHAR(255) NOT NULL,
-    status VARCHAR(20) NOT NULL
-        CHECK (status IN ('Scheduled', 'Completed', 'Cancelled')),
-    id_doctor INT NOT NULL,
-    id_patient INT NOT NULL,
-
-    FOREIGN KEY (id_doctor)
-        REFERENCES DOCTOR(doctor_id),
-
-    FOREIGN KEY (id_patient)
-        REFERENCES PATIENT(patient_id)
-);
-
-CREATE TABLE PRESCRIPTION (
-    prescription_id INT PRIMARY KEY,
-    medication VARCHAR(100) NOT NULL,
-    dosage VARCHAR(100) NOT NULL,
-    treatment_duration VARCHAR(50) NOT NULL,
-    id_appointment INT NOT NULL,
-
-    FOREIGN KEY (id_appointment)
-        REFERENCES APPOINTMENT(appointment_id)
-);
+**Developed as an academic database modeling project.**
